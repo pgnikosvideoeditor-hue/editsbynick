@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #111111 0%, #220000 100%);
+            color: #e2e8f0;
+            box-shadow: inset 0 0 100px rgba(255, 255, 255, 0.15);
+            position: relative;
+        }
+body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            pointer-events: none;
+        }
+        .hero {
+            background: linear-gradient(135deg, #111111 0%, #330000 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: inset 0 0 150px rgba(255, 0, 0, 0.1),
+                        0 0 50px rgba(255, 0, 0, 0.2);
+position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            pointer-events: none;
+        }
+        .project-card {
+            background: linear-gradient(135deg, #111111 0%, #220000 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5),
+                        inset 0 0 20px rgba(255, 0, 0, 0.1),
+                        0 0 30px rgba(255, 0, 0, 0.1);
+position: relative;
+            overflow: hidden;
+        }
+.project-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.1) 30%,
+                rgba(255, 255, 255, 0) 60%
+            );
+            transform: rotate(30deg);
+            pointer-events: none;
+        }
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3),
+                        0 0 40px rgba(255, 0, 0, 0.5),
+                        inset 0 0 30px rgba(255, 0, 0, 0.2);
+transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+@keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .skills-item {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        footer {
+            background: #111111;
+border-top: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: inset 0 0 100px rgba(255, 255, 255, 0.05),
+                        0 0 30px rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+footer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        }
+        .contact-btn {
+            background: linear-gradient(to right, #aa3333 0%, #dd4444 50%, #aa3333 100%);
+box-shadow: 0 5px 15px rgba(204, 0, 0, 0.4),
+                        inset 0 0 10px rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .contact-btn:hover {
+            box-shadow: 0 8px 20px rgba(204, 0, 0, 0.6),
+                        inset 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(30deg);
+            pointer-events: none;
+        }
+nav {
+            background: linear-gradient(to right, #111111 0%, #220000 25%, #440000 50%, #660000 75%, #880000 100%);
+            box-shadow: 0 4px 30px rgba(255, 0, 0, 0.3);
+position: relative;
+        }
+        nav::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        }
+        .bg-white {
+            background-color: #222222;
+        }
+        .bg-gray-100 {
+            background: linear-gradient(145deg, #222222 0%, #330000 50%, #222222 100%);
+            box-shadow: inset 0 0 50px rgba(255, 0, 0, 0.1);
+}
+.text-gray-600, .text-gray-700, .text-gray-800 {
+            color: #e2e8f0;
+        }
+        input, textarea {
+            background-color: #2d3748;
+            border-color: #4a5568;
+            color: #e2e8f0;
+        }
+</style>
+</head>
+<body class="font-sans">
+<!-- Navigation -->
+    <nav class="shadow-lg">
+<div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between">
+                <div class="flex space-x-7">
+                    <div>
+            <a href="#" class="flex items-center py-4 px-2">
+                            <span class="font-semibold text-white text-lg hover:text-red-400 transition duration-300">EditorPortfolio</span>
+</a>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="#" class="py-4 px-2 text-white border-b-4 border-white font-semibold">Home</a>
+                    <a href="#projects" class="py-4 px-2 text-white font-semibold hover:text-yellow-200 transition duration-300">Projects</a>
+                    <a href="#about" class="py-4 px-2 text-white font-semibold hover:text-yellow-200 transition duration-300">About</a>
+                    <a href="#contact" class="py-4 px-2 text-white font-semibold hover:text-yellow-200 transition duration-300">Contact</a>
+</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl font-bold mb-6">Hi, I'm John Doe</h1>
+            <p class="text-xl mb-12">Motion Graphics & 3D Animation Specialist</p>
+<a href="#projects" class="bg-gradient-to-r from-red-600 to-red-800 text-white font-bold rounded-full py-3 px-8 shadow-lg uppercase tracking-wider hover:from-red-700 hover:to-red-900 transition duration-300">
+View My Work
+            </a>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16">
+<div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">My Projects</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card rounded-lg shadow-md overflow-hidden">
+                    <img src="http://static.photos/video/640x360/1" alt="Project 1" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">Music Visualizers</h3>
+                        <p class="mt-2">Creating captivating visual experiences synchronized with music.</p>
+<div class="mt-4">
+                            <span class="inline-block border border-white rounded-full px-3 py-1 text-sm font-semibold text-white mr-2">After Effects</span>
+                            <span class="inline-block border border-white rounded-full px-3 py-1 text-sm font-semibold text-white">Blender</span>
+</div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="http://static.photos/video/640x360/2" alt="Project 2" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">Car Videos</h3>
+                        <p class="mt-2">High-octane automotive cinematography and editing.</p>
+<div class="mt-4">
+                            <span class="inline-block border border-white rounded-full px-3 py-1 text-sm font-semibold text-white mr-2">After Effects</span>
+                            <span class="inline-block border border-white rounded-full px-3 py-1 text-sm font-semibold text-white">Blender</span>
+</div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="http://static.photos/video/640x360/3" alt="Project 3" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">YouTube Videos</h3>
+                        <p class="mt-2">Professional editing for YouTube creators and influencers.</p>
+<div class="mt-4">
+                            <span class="inline-block border border-white rounded-full px-3 py-1 text-sm font-semibold text-white mr-2">After Effects</span>
+                            <span class="inline-block border border-white rounded-full px-3 py-1 text-sm font-semibold text-white">Blender</span>
+</div>
+                    </div>
+                </div>
+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16">
+<div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <img src="http://static.photos/people/640x360/1" alt="Profile" class="rounded-lg shadow-lg w-full max-w-md">
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">About Me</h2>
+                        <p class="text-gray-600 mb-4">
+                        I'm a motion graphics artist and 3D animator with 5 years of experience creating stunning visual effects and animations.
+                    </p>
+                    <p class="text-gray-600 mb-6">
+                        My expertise includes Adobe After Effects, Blender, and Cinema 4D. I specialize in creating dynamic motion graphics and realistic 3D animations.
+</p>
+                    <div class="flex flex-wrap">
+                        <div class="w-full md:w-1/2 mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-check text-white mr-2"></i>
+<span class="text-gray-700">Non-linear Editing</span>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2 mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-check text-white mr-2"></i>
+<span class="text-gray-700">Color Grading</span>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2 mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-check text-blue-500 mr-2"></i>
+                                <span class="text-gray-700">Motion Graphics</span>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2 mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-check text-blue-500 mr-2"></i>
+                                <span class="text-gray-700">Sound Design</span>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16">
+<div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Get In Touch</h2>
+            <div class="max-w-2xl mx-auto">
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-gray-700 mb-2">Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-700 mb-2">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="subject" class="block text-gray-700 mb-2">Subject</label>
+                        <input type="text" id="subject" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-gray-700 mb-2">Message</label>
+                        <textarea id="message" rows="4" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full contact-btn text-white font-bold py-3 px-6 rounded-lg hover:opacity-90 transition duration-300">
+Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+        <div class="flex justify-center space-x-6 mb-6">
+                <a href="#" class="text-gray-400 hover:text-white">
+                    <i class="fab fa-vimeo-v text-2xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white">
+                    <i class="fab fa-youtube text-2xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white">
+                    <i class="fab fa-behance text-2xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white">
+                    <i class="fab fa-instagram text-2xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white">
+                    <i class="fab fa-linkedin text-2xl"></i>
+                </a>
+</div>
+            <p class="text-gray-400">
+                © 2023 My Portfolio. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
